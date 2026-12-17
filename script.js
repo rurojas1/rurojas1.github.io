@@ -15,7 +15,7 @@ const messages = [
     "i would love to change my cpu since its a r3 3200g",
     "i love linux but i hate it at the same time",
     "hi joris",
-    "my studio is greensci systems",
+    "my studio is rurojas systems",
     "i like programming virtual machines",
     "would love to get a pc from 2001",
     "once i had a 3ds but it got stolen :(",
