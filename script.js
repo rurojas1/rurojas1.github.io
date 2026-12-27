@@ -26,7 +26,7 @@ var albums = [
     { title: "Ser Hümano!!", artist: "Tiro De Gracia", cover: "https://upload.wikimedia.org/wikipedia/en/2/28/Ser_humano%21%21.jpg" }
 ];
 
-var FALLBACK_COVER = "images/nocover.gif"; // put a placeholder image here
+var FALLBACK_COVER = "images/nocover.webp"; 
 
 function pickDailyAlbum() {
     var el = document.getElementById("dailyAlbum");
