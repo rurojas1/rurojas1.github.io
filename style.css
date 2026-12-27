@@ -1,8 +1,11 @@
 body {
     background-color: #6E6E76;
+    background-image: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.07) 0px, rgba(255, 255, 255, 0.07) 1px, transparent 1px, transparent 3px), repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.06) 0px, rgba(0, 0, 0, 0.06) 1px, transparent 1px, transparent 3px);
+
     color: #1a1a1a;
     font-family: "Courier New", monospace;
     font-size: 13px;
+    margin: 10px;
 }
 
 a {
@@ -14,9 +17,160 @@ a:hover {
     background-color: #14233b;
 }
 
-h2 {
+h1, h2 {
     font-family: Georgia, serif;
     color: #14233b;
-    font-size: 22px;
     font-weight: normal;
+}
+
+h1 {
+    font-size: 22px;
+    margin: 0 0 4px;
+}
+
+h2 {
+    font-size: 13px;
+    margin: 0 0 8px;
+}
+
+.page {
+    width: 600px;
+    margin: 0 auto;
+}
+
+.banner {
+    background-color: #4a6fa5;
+    border: 2px solid #14233b;
+    border-bottom: 0;
+    color: #ffffff;
+    padding: 6px;
+    text-align: center;
+}
+
+.banner p {
+    margin: 0;
+    font-weight: bold;
+}
+
+.panel {
+    background-color: #ece9e1;
+    border: 2px solid #14233b;
+    padding: 16px;
+    text-align: center;
+}
+
+.subtitle {
+    font-size: 11px;
+    margin: 0 0 12px;
+}
+
+.menu {
+    margin: 12px 0;
+}
+
+.menu a {
+    margin: 0 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.copy {
+    font-size: 11px;
+    margin: 0;
+}
+
+.layout {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.content-col {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.side-col {
+    flex: 0 0 160px;
+}
+
+.side-box {
+    background-color: #ece9e1;
+    border: 2px solid #14233b;
+    padding: 10px;
+}
+
+.daily-album {
+    margin: 0;
+    font-size: 12px;
+}
+
+.content-frame {
+    display: block;
+    width: 100%;
+    height: 460px;
+    border: 2px solid #14233b;
+    background-color: #ece9e1;
+}
+
+.buttons {
+    margin-top: 8px;
+}
+
+.buttons img {
+    vertical-align: middle;
+}
+
+.badge {
+    width: 88px;
+    height: 88px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 11px;
+}
+
+
+.subpage {
+    background-color: #ece9e1;
+    margin: 8px;
+}
+
+.info-table {
+    display: flex;
+    gap: 10px;
+    border: 1px solid #b8b3a3;
+    background-color: #fbfaf6;
+    padding: 8px;
+    margin-bottom: 12px;
+}
+
+.info-img img {
+    border: 2px solid #14233b;
+}
+
+.entry {
+    border: 1px solid #b8b3a3;
+    background-color: #fbfaf6;
+    padding: 8px;
+    margin-bottom: 10px;
+}
+
+.entry p {
+    margin: 0 0 4px;
+}
+
+.date {
+    font-size: 11px;
+    color: #777;
+}
+
+.list {
+    line-height: 1.6;
+}
+.albumCover{
+    border: 2px solid #14233b;
+    width: 130px;
+    height: 130px;
 }

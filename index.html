@@ -1,72 +1,69 @@
-<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
-<title>:: rurojas's Page ::</title>
-<link rel="stylesheet" type="text/css" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>:: rurojas's Page ::</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<table width="600" border="0" cellpadding="0" cellspacing="0" align="center">
-<tr>
-<td>
+<div class="page">
 
-<table width="100%" border="1" cellpadding="4" cellspacing="0" bgcolor="#4a6fa5">
-<tr><td align="center">
-<font color="#ffffff" size="2"><b>coolness website</b></font>
-</td></tr>
-</table>
+    <header class="banner">
+        <p>coolness website</p>
+    </header>
 
-<table width="100%" border="1" cellpadding="8" cellspacing="0" bgcolor="#ece9e1">
-<tr><td>
+    <section class="panel">
+        <h1>rurojas's page</h1>
+        <p class="subtitle">amateur musician &amp; drawist of coolness</p>
 
-<center>
-<h2>rurojas's page</h2>
-<font size="1">amateur musician &amp; drawist of coolness</font>
-</center>
+        <nav class="menu">
+            <a href="main.html" target="content">[ home ]</a>
+            <a href="blog.html" target="content">[ blog ]</a>
+            <a href="musicilike.html" target="content">[ music i like ]</a>
+        </nav>
 
-<p align="center">
-<a href="main.html" target="content">[ home ]</a> &nbsp;
-<a href="blog.html" target="content">[ blog ]</a> &nbsp;
-<a href="musicilike.html" target="content">[ music i like ]</a>
-</p>
+        <hr>
 
-<hr>
+        <p class="copy">&copy; 2027 rurojas</p>
+    </section>
 
-<p><font size="1">&copy; 2027 rurojas</font></p>
+    <div class="layout">
+        <main class="content-col">
+            <iframe name="content" id="contentFrame" class="content-frame"
+                    src="main.html" title="content"></iframe>
+        </main>
 
-</td></tr>
-</table>
+        <aside class="side-col">
+            <div class="side-box">
+                <h2>daily recommended album</h2>
+                <p id="dailyAlbum" class="daily-album">loading...</p>
+                <br>
+                <img class="albumCover" id="dailyAlbumCover" src="" alt="">
+            </div>
+        </aside>
+        
+    </div>
 
-<br>
+    <div class="buttons">
+        <a href="https://fourtwo2k.neocities.org/" target="_blank"><img src="https://fourtwo2k.neocities.org/img/link.gif" alt="fourtwo2k"></a>
+        <img src="images/frontpag.gif" alt="">
+        <img src="images/bestvwmonitor.gif" alt="">
+        <img src="images/jamiroquai.gif" alt="">
+        <img src="images/98plusani.gif" alt="">
+        <img src="images/wmp.gif" alt="">
+        <img class="badge" src="images/SMA7ZVPHKLJJDWIR3WWBD42V4GSNQ5XJ.gif" alt="">
+        <img class="badge" src="images/2RJXMWV7GUQACZYWSUP5W7HTUFYQUS5O.gif" alt="">
+        <img class="badge" src="images/PDKQWTCFDXCD3TLOKN4ZR7KVMTIDAIRN.gif" alt="">
+        <img class="badge" src="images/2DO5SRAVMAAVSH6O5U4VCF67AODTTL3K.gif" alt="">
+        <img class="badge" src="images/25AMCGEV5TOJ7KP7TKRPFGKA5YIISTAA.gif" alt="">
+    </div>
 
-<table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#ece9e1">
-<tr><td>
-<iframe name="content" id="contentFrame" class="content-frame" src="main.html"
-        width="100%" height="420" frameborder="0" marginwidth="0" marginheight="0"
-        scrolling="auto"></iframe>
-</td></tr>
-</table>
+    <p class="footer">made with love, yes.</p>
 
+</div>
 
-<a href="https://fourtwo2k.neocities.org/" target="_blank"><img src="https://fourtwo2k.neocities.org/img/link.gif"></a>
-                <img src="images/frontpag.gif"></img>
-                <img src="images/bestvwmonitor.gif"></img>
-                <img src="images/jamiroquai.gif"></img>
-                <img src="images/98plusani.gif"></img>
-                <img src="images/wmp.gif"></img>
-                <img style="width: 88px; height: 88px;" src="images/SMA7ZVPHKLJJDWIR3WWBD42V4GSNQ5XJ.gif"></img>
-                <img style="width: 88px; height: 88px;" src="images/2RJXMWV7GUQACZYWSUP5W7HTUFYQUS5O.gif"></img>
-                <img style="width: 88px; height: 88px;" src="images/PDKQWTCFDXCD3TLOKN4ZR7KVMTIDAIRN.gif"></img>
-                <img style="width: 88px; height: 88px;" src="images/2DO5SRAVMAAVSH6O5U4VCF67AODTTL3K.gif"></img>
-                <img style="width: 88px; height: 88px;" src="images/25AMCGEV5TOJ7KP7TKRPFGKA5YIISTAA.gif"></img>
-
-                <p align="center"><font size="1">made with love, yes.</font></p>
-
-</td>
-</tr>
-</table>
-
-
+<script src="script.js"></script>
 </body>
 </html>

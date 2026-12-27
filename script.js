@@ -1,76 +1,49 @@
-
-const messages = [
-    "i like the xbox 360",
-    "i like to play piano",
-    "im using a keyboard from 2007",
-    "my display was 1680x1050",
-    "i have a windows 7 install disc",
-    "my xbox 360 is the fat white one",
-    "i dont like programming websites",
-    "my gpu is a gtx 1070",
-    "i like to make games",
-    "i want a 3ds (UPDATE: i got a white 2ds)",
-    "i love music omg",
-    "i like soup",
-    "i would love to change my cpu since its a r3 3200g",
-    "i love linux but i hate it at the same time",
-    "hi joris",
-    "my studio is rurojas systems",
-    "i like programming virtual machines",
-    "would love to get a pc from 2001",
-    "once i had a 3ds but it got stolen :(",
-    "once i fell down a wall and broke my arm now i have a scar",
-    "ahhghghghghghghghghg",
-    "español es mi lenguaje nativo xd",
-    "i dont like roblox at all, boring",
-    "jules what's up ?",
-    "i have a midi keyboard from 2007",
-    "i use a gtx 1070",
-    "i use dt 770 pro 80 ohm headphones",
-    "i like turtles",
-    "i larp constantly",
-    "my favourite app is fl studio",
-    "i love audio engineering"
+// daily recommended album
+var albums = [
+    { title: "Invincible", artist: "Michael Jackson", cover: "https://upload.wikimedia.org/wikipedia/en/9/98/Mjinvincible.jpg" },
+    { title: "Dangerous", artist: "Michael Jackson", cover: "https://upload.wikimedia.org/wikipedia/en/1/11/Michaeljacksondangerous.jpg" },
+    { title: "HIStory - Book 1", artist: "Michael Jackson", cover: "https://upload.wikimedia.org/wikipedia/en/3/35/MJ-HIStory.jpg" },
+    { title: "Off The Wall", artist: "Michael Jackson", cover: "https://upload.wikimedia.org/wikipedia/en/f/f6/Off_the_wall.jpg" },
+    { title: "BAD", artist: "Michael Jackson", cover: "https://upload.wikimedia.org/wikipedia/en/5/51/Michael_Jackson_-_Bad.png" },
+    { title: "FLOWER BOY", artist: "Tyler, The Creator", cover: "https://upload.wikimedia.org/wikipedia/en/c/c3/Tyler%2C_the_Creator_-_Flower_Boy.png" },
+    { title: "IGOR", artist: "Tyler, The Creator", cover: "https://upload.wikimedia.org/wikipedia/en/5/51/Igor_-_Tyler%2C_the_Creator.jpg" },
+    { title: "Producer 01", artist: "LTJ Bukem", cover: "https://i.scdn.co/image/ab67616d0000b2735da6acaf9750589cb216deaf" },
+    { title: "Scenery", artist: "Ryo Fukui", cover: "https://upload.wikimedia.org/wikipedia/en/2/24/Ryo_Fukui_-_Scenery_album_cover.png" },
+    { title: "Toxicity", artist: "System Of A Down", cover: "https://upload.wikimedia.org/wikipedia/en/6/64/SystemofaDownToxicityalbumcover.jpg" },
+    { title: "My Beautiful Dark Twisted Fantasy", artist: "Kanye West", cover: "https://upload.wikimedia.org/wikipedia/en/b/be/MBDTF_ALT.jpg" },
+    { title: "YEEZUS", artist: "Kanye West", cover: "https://upload.wikimedia.org/wikipedia/en/0/03/Yeezus_album_cover.png" },
+    { title: "Late Registration", artist: "Kanye West", cover: "https://upload.wikimedia.org/wikipedia/en/f/f4/Late_registration_cd_cover.jpg" },
+    { title: "Spyro Gyra", artist: "Spyro Gyra", cover: "https://upload.wikimedia.org/wikipedia/en/e/ec/Spyrogyra-st.jpg" },
+    { title: "To Pimp A Butterfly", artist: "Kendrick Lamar", cover: "https://upload.wikimedia.org/wikipedia/en/f/f6/Kendrick_Lamar_-_To_Pimp_a_Butterfly.png" },
+    { title: "Madvillainy", artist: "MF DOOM", cover: "https://upload.wikimedia.org/wikipedia/en/5/5e/Madvillainy_cover.png" },
+    { title: "Good Kid, M.A.A.D City", artist: "Kendrick Lamar", cover: "https://upload.wikimedia.org/wikipedia/en/9/93/KendrickGKMC.jpg" },
+    { title: "Songs In The Key Of Life", artist: "Stevie Wonder", cover: "https://upload.wikimedia.org/wikipedia/en/8/8e/Stevie_Wonder_-_Songs_in_the_Key_of_Life_cover.png" },
+    { title: "Voodoo", artist: "D'Angelo", cover: "https://upload.wikimedia.org/wikipedia/en/c/cc/Voodoo_UK.jpg" },
+    { title: "Blacks And Blues", artist: "Bobbi Humphrey", cover: "https://upload.wikimedia.org/wikipedia/en/0/09/Blacks_and_Blues.jpg" },
+    { title: "Emergency on Planet Earth", artist: "Jamiroquai", cover: "https://upload.wikimedia.org/wikipedia/en/4/4f/Emergencyonplanetearth.png" },
+    { title: "Afro-Cuban Fantasy", artist: "Poncho Sanchez", cover: "https://www.jazzmessengers.com/20840/afro-cuban-fantasy.jpg" },
+    { title: "The Dark Side Of The Moon", artist: "Pink Floyd", cover: "https://cdn.sonemic.net/i/600/s/b87ea178beaaaf0e0e4a39aaf9d1b834/12206378" },
+    { title: "Ser Hümano!!", artist: "Tiro De Gracia", cover: "https://upload.wikimedia.org/wikipedia/en/2/28/Ser_humano%21%21.jpg" }
 ];
 
-const randomLettering = document.getElementById('randomLettering');
-let previousMessage = -1;
+var FALLBACK_COVER = "images/nocover.gif"; // put a placeholder image here
 
+function pickDailyAlbum() {
+    var el = document.getElementById("dailyAlbum");
+    var elcov = document.getElementById("dailyAlbumCover");
+    if (!el) return;
 
-let newIndex;
-do {
-    newIndex = Math.floor(Math.random() * messages.length);
-} while (newIndex === previousMessage && messages.length > 1);
-previousMessage = newIndex;
+    var now = new Date();
+    var seed = now.getFullYear() * 10000 + (now.getMonth() + 1) * 100 + now.getDate();
+    var index = seed % albums.length;
+    var album = albums[index];
 
-randomLettering.innerHTML = messages[newIndex];
+    el.innerHTML = "<b>" + album.title + "</b><br><i>" + album.artist + "</i>";
 
+    if (elcov) {
+        elcov.src = album.cover || FALLBACK_COVER;
+        elcov.alt = "";
+    }
+}
 
-
-
-
-
-
-
-
-
-// side menu select buttonerssss
-const buttons = document.querySelectorAll('.select-btn');
-const sideNote = document.getElementById('sideNote');
-
-const frame = document.getElementById('contentFrame');
-
-const pages = {
-    home: 'main.html',
-    blog: 'blog.html',
-    musicilike: 'musicilike.html',
-    toys: 'toys.html',
-};
-buttons.forEach(btn => {
-    btn.addEventListener('click', () => {
-        buttons.forEach(b => b.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        const panel = btn.dataset.panel;
-        if (frame && pages[panel]) frame.src = pages[panel];
-    });
-});
+pickDailyAlbum();
