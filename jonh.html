@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>:: rurojas's Page ::</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    .page {
+        width: 100%;
+    }
+</style>
+
+<body class="subpage">
+
+    <div class="page">
+        <h2>--- <b>jonh</b> ---</h2>
+        <h1 id="texty">...</h1>
+        <br>
+        <a onclick="doThing();"><b>[ stimulate a random jonh neuron ]</b></a>
+
+        <script>
+            // words
+            var words = {
+                thing: ["tony", "a microwave", "my left shoe", "the moon", "a bag of flour", "the concept of Tuesday", "a single sock", "the colour green", "a stapler", "your childhood", "a traffic cone", "an unpaid parking ticket", "the xbox 360", "the noise ambassadors", "menu hider", "a critically moist phone", "the last slice of mind", "a cursed poop", "my uncle's knee", "a bag of loose batteries", "the concept of a sandwich", "a haunted mousepad", "the wrong bus", "a jar of fog", "the taste of blue", "a single almond", "the number 'stupid'", "a very tall chair", "an apology", "the ambient temperature"],
+                thing2: ["a pair of dudes", "a horny sandwich", "the number 7", "a wet businessman", "a bad lamp", "three guys", "a pensament", "a small key", "a suspiciously red seed", "a tony", "a soggy pamphlet", "the ghost of a stapler", "a load-bearing budget", "an emotionally distant hinge", "a wheel of cheese", "the wrong kind of grass", "a sentient puddle", "a borrowed kidney", "the system of a down", "a smiling can", "a fork with opinions", "the wrong Tuesday", "a melted dell latitude", "a polite car"],
+                verb: ["complain", "vibrate", "scream", "masturbate", "dissolve", "whisper delicately", "explode quietly", "file taxes", "juggle", "jugg", "stare", "apologize", "spin", "jonhify", "aggressively yawn", "levitate", "audit", "regret", "marinate", "conduct a séance", "forget the lyrics", "deploy", "unfold", "confess", "squeak", "negotiate with god", "do a little tweak", "whisper a password", "microwave softly"],
+                praise: ["the best band of all time", "a national treasure", "the pinnacle of human achievement", "my best friend", "the reason i wake up", "a perfect being", "the answer to everynyan", "the meaning of meat", "why lain doesnt exist", "the second coming", "a gift to mankind", "the only honest guy", "my theorical support entity", "the blueprint", "a prophet", "the finest export"],
+                concept: ["sound waves", "the concept of time", "my sanity", "the laws of physics", "basic decency", "the fabric of reality", "common sense", "the moon's orbit", "tony's burger", "fl studio", "windows 98", "the concept of a nap", "the color wheel", "the vocabulary", "rurojas.github.io", "the smell of rain", "the social contract", "the moon's opinion", "every chair i've ever owned", "the concept of soup", "my last remaining nerve"],
+                person: ["tony", "xavier", "my grandma", "my mom", "jonhatan", "the president", "a mysterious uncle", "my neighbour tony", "a poop", "the weatherwoman", "a ghost", "my dentist", "kevin from accounting", "the person ding", "bibi baby", "pops from regular show", "the human", "dj dark halloween", "newton smith", "the driver", "my wife's boyfriend"],
+                adj: ["haunted", "illegal", "emotionally undescribable", "delicious", "extremely flammable", "a bit damp", "deeply confused", "structurally unsound", "the real culprit", "a disappointment", "eternally screaming", "pimple-touching", "orgasmic", "ugly", "dumb", "sexy", "legally distinct", "load-bearing", "not to be trusted", "suspiciously round", "big in chile", "the wrong shape", "technically alive", "a minor sin", "firmly banned", "mildly prophetic", "ultimately fine"],
+                number: ["3", "7", "54", "41", "99", "a few", "many", "countless", "67", "0.5", "twelve", "a suspicious amount of", "two-ish", "9,000", "about a quarter of"],
+                connector: ["and", "but", "so", "therefore", "which means", "and honestly", "but also", "however", "and yet", "which is why", "ok so", "and yet somehow", "but here's the thing"],
+                tag: ["do not ask how i know this", "this is final", "do not resist", "i will not be taking questions", "this is science", "nobody noticed", "i have not recovered since", "you have been warned", "fuck you", "coward", "do not look at me", "this is canon now", "no further questions", "tell no one", "i am unwell", "this is a threat", "blame tony"]
+            };
+
+
+            var clauses = {
+                statement: function () {
+                    var patterns = [
+                        "{thing} is {adj}",
+                        "{thing} is just {thing2} that learned how to {verb}",
+                        "{person} once told me that {thing} is {adj}",
+                        "i have decided that {thing} is {adj}",
+                        "the government replaced {thing} with {thing2}",
+                        "{person} is {adj} but only when {thing} is watching",
+                        "new rule: every {thing} must {verb} before {thing2}",
+                        "if you {verb} at {thing} for {number} minutes, {thing2} will appear",
+                        "nobody talks about how {thing} is basically {thing2}",
+                        "{thing} has been {adj} since {number} minutes ago",
+                        "i saw {person} {verb} at {thing} and now {thing2} is {adj}",
+                        "{thing} and {thing2} are the same thing and i can prove it",
+                        "the reason {person} is {adj} is {thing}",
+                        "every time you {verb}, {thing} becomes more {adj}",
+                        "i have replaced my {thing} with {thing2} and i feel {adj}",
+                        "studies show {thing} is {adj}, and {person} funded the study",
+                        "you cannot {verb} around {thing} without {thing2} noticing",
+                        "{thing} is the only thing standing between us and {concept}"
+                    ];
+                    return fill(pick(patterns));
+                },
+                consequence: function () {
+                    var patterns = [
+                        "calling them {praise} is an insult to {concept}",
+                        "{person} agrees with me or else",
+                        "{person} has been notified",
+                        "{person} will be {adj}",
+                        "and {thing2} will {verb} you",
+                        "this is an insult to {concept}",
+                        "nobody noticed",
+                        "{person} is the only survivor",
+                        "{person} is on the way and they are {adj}",
+                        "the {thing2} has been informed",
+                        "{concept} will never recover",
+                        "this is {number} times worse than it sounds",
+                        "{person} lost their job over this",
+                        "and {thing} is to blame",
+                        "{person} is legally required to {verb} now"
+                    ];
+                    return fill(pick(patterns));
+                },
+                tagline: function () {
+                    return pick(words.tag);
+                },
+            };
+
+            // helpers
+            function pick(arr) {
+                return arr[Math.floor(Math.random() * arr.length)];
+            }
+
+            // replace {slot} with a random thing
+            function fill(str) {
+                return str.replace(/\{(\w+)\}/g, function (match, slot) {
+                    return pick(words[slot]);
+                });
+            }
+
+            // template generators    (BY ANTON)
+            // these build a template from scratch by gluing stuff together
+            function randomTemplate() {
+                var roll = Math.random();
+                if (roll < 0.25) {
+                    // simple: statement + tagline
+                    return "statement + tagline";
+                } else if (roll < 0.5) {
+                    // statement + consequence
+                    return "statement + consequence";
+                } else if (roll < 0.7) {
+                    // statement + connector + statement
+                    return "statement + connector + statement";
+                } else if (roll < 0.85) {
+                    // statement + consequence + connector + statement + tagline
+                    return "statement + consequence + connector + statement + tagline";
+                } else {
+                    // full jonh
+                    return "statement + connector + statement + connector + statement";
+                }
+            }
+
+            // aseembly
+            function buildFromSpec(spec) {
+                var parts = spec.split(" + ");
+                var out = parts.map(function (p) {
+                    if (clauses[p]) return clauses[p]();
+                    if (p === "connector") return pick(words.connector);
+                    return "";
+                });
+                // joinn
+                var sentence = "";
+                parts.forEach(function (p, i) {
+                    var piece = out[i];
+                    if (i === 0) {
+                        sentence += piece;
+                    } else if (p === "connector") {
+                        sentence += " " + piece + ",";
+                    } else {
+                        sentence += ". " + piece;
+                    }
+                });
+                return sentence + ".";
+            }
+
+            // jonh neuron that activates sometimes
+            function mutate(sentence) {
+                var roll = Math.random();
+                if (roll < 0.15) {
+                    // swap a random word-bank word for another from the same bank
+                    var slots = Object.keys(words);
+                    var slot = pick(slots);
+                    var bank = words[slot];
+                    // find first occurrence of any word from that bank
+                    for (var i = 0; i < bank.length; i++) {
+                        var idx = sentence.indexOf(bank[i]);
+                        if (idx !== -1) {
+                            var replacement = pick(bank);
+                            sentence = sentence.slice(0, idx) + replacement + sentence.slice(idx + bank[i].length);
+                            break;
+                        }
+                    }
+                } else if (roll < 0.25) {
+                    // put a random tagline
+                    sentence = sentence.replace(/\.$/, "") + ". " + pick(words.tag) + ".";
+                } else if (roll < 0.32) {
+                    // multiply by 2 a random clause-ish part
+                    var bits = sentence.split(". ").filter(Boolean);
+                    if (bits.length > 1) {
+                        var clone = pick(bits);
+                        bits.push(clone);
+                        sentence = bits.join(". ");
+                        if (!sentence.endsWith(".")) sentence += ".";
+                    }
+                }
+                return sentence;
+            }
+
+
+            function doThing() {
+                var spec = randomTemplate();
+                var sentence = buildFromSpec(spec);
+                sentence = mutate(sentence);
+                // capitalize
+                sentence = sentence.charAt(0).toUpperCase() + sentence.slice(1);
+                document.getElementById("texty").innerHTML = "\"" + sentence + "\"";
+            }
+        </script>
+    </div>
+</body>
+
+</html>
